@@ -14,7 +14,7 @@ include_once(DIR_MODULES . 'scheduler/scheduler.class.php');
 $scheduler_module = new scheduler();
 $scheduler_module->getConfig();
 
-echo date("H:i:s") . " running " . basename(__FILE__) . PHP_EOL;
+echo date("H:i:s") . " " . $scheduler_module->t('SCHEDULER_LOG_CYCLE_START', 'running') . " " . basename(__FILE__) . PHP_EOL;
 $latest_check=0;
 
 while (1)
@@ -22,7 +22,7 @@ while (1)
    setGlobal((str_replace('.php', '', basename(__FILE__))) . 'Run', time(), 1);
    if (date('H:i')!=$latest_check) {
     $latest_check=date('H:i');
-    echo date('Y-m-d H:i:s').' Checking scheduler app tasks...';
+    echo date('Y-m-d H:i:s').' ' . $scheduler_module->t('SCHEDULER_LOG_CHECKING_TASKS', 'Checking scheduler app tasks...');
     $scheduler_module->processCycle();
    }
    if (file_exists('./reboot') || IsSet($_GET['onetime']))
@@ -32,4 +32,4 @@ while (1)
    }
    sleep(1);
 }
-DebMes("Unexpected close of cycle: " . basename(__FILE__));
+DebMes(sprintf($scheduler_module->t('SCHEDULER_LOG_CYCLE_CLOSED', 'Unexpected close of cycle: %s'), basename(__FILE__)));
